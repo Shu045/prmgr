@@ -2,7 +2,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO="https://github.com/Shu045/prmgr"
+REPO="Shu045/prmgr"
 APP="prmgr"
 INSTALL_DIR="/usr/local/bin"
 
