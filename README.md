@@ -8,15 +8,15 @@ A fast, lightweight, keyboard-first terminal process manager written in Rust wit
 
 ## ✨ Features
 
-* 📊 Live CPU usage graph
-* 💾 Live memory usage graph
-* 📋 Interactive process table
-* 🔍 Real-time process search
-* ⌨️ Keyboard-first interface
-* ⚡ Vim-inspired command mode
-* 🎯 Tab completion for the selected process PID
-* 🚀 Fast and lightweight
-* 🦀 Written entirely in Rust
+- 📊 Live CPU usage graph
+- 💾 Live memory usage graph
+- 📋 Interactive process table
+- 🔍 Real-time process search
+- ⌨️ Keyboard-first interface
+- ⚡ Vim-inspired command mode
+- 🎯 Tab completion for the selected process PID
+- 🚀 Fast and lightweight
+- 🦀 Written entirely in Rust
 
 ---
 
@@ -42,8 +42,8 @@ prmgr
 
 ### Prerequisites
 
-* Rust (latest stable)
-* Cargo
+- Rust (latest stable)
+- Cargo
 
 Clone the repository:
 
@@ -123,13 +123,13 @@ becomes:
 
 ## 🛣️ Roadmap
 
-* [ ] Sort by CPU usage
-* [ ] Sort by memory usage
-* [ ] Process filtering
-* [ ] Network usage graph
-* [ ] Disk I/O statistics
-* [ ] Multi-platform releases
-* [ ] Automatic update checker
+- [ ] Sort by CPU usage
+- [ ] Sort by memory usage
+- [ ] Process filtering
+- [ ] Network usage graph
+- [ ] Disk I/O statistics
+- [ ] Multi-platform releases
+- [ ] Automatic update checker
 
 ---
 
@@ -144,4 +144,3 @@ If you have an idea or find a bug, feel free to open an issue or submit a pull r
 ## 📄 License
 
 This project is licensed under the MIT License.
-
