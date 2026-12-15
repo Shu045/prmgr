@@ -1,6 +1,7 @@
 use crate::{
     app::App,
     command::{Command, InputMode},
+    widgets::banner::BannerType,
 };
 use crossterm::event::{self, Event, KeyCode, KeyEvent};
 use std::io;
@@ -30,8 +31,6 @@ pub fn handle_action(app: &mut App) -> io::Result<()> {
 
 fn handle_normal_input(app: &mut App, key: KeyEvent) {
     match key.code {
-        KeyCode::Char('q') if app.command.is_empty() => app.exit = true,
-
         KeyCode::Char(':') if app.command.is_empty() => {
             app.mode = InputMode::Command;
             app.command.push(':');
@@ -102,8 +101,15 @@ fn execute_command(app: &mut App) {
     let argument: &str = parts.next().unwrap_or("");
 
     match Command::from_str(command) {
-        Command::Kill => kill_process(app, argument),
-        Command::RefreshTime => update_refresh(app, argument),
+        Command::Kill => {
+            kill_process(app, argument);
+            app.new_banner(format!("Process {} killed", argument), BannerType::Success);
+        }
+        Command::RefreshTime => {
+            update_refresh(app, argument);
+            app.new_banner(format!("Refreshed"), BannerType::Info);
+        }
+        Command::Exit => exit(app),
 
         Command::Search | Command::Unknown => {}
     }
@@ -115,6 +121,10 @@ fn move_up(app: &mut App) {
     if selected > 0 {
         app.table_state.select(Some(selected - 1));
     }
+}
+
+fn exit(app: &mut App) {
+    app.exit = true;
 }
 
 fn move_down(app: &mut App) {

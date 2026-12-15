@@ -1,4 +1,5 @@
 use crate::command::InputMode;
+use crate::widgets::banner::{Banner, BannerType};
 use crate::{handlers, ui};
 use crossterm::event::{self};
 use ratatui::{DefaultTerminal, Frame, widgets::TableState};
@@ -30,6 +31,7 @@ pub struct App {
     pub table_state: TableState,
     pub last_process_refresh: Instant,
     pub command: String,
+    pub banner: Banner,
     pub mode: InputMode,
 }
 
@@ -47,6 +49,7 @@ impl App {
             table_state: TableState::new(),
             last_process_refresh: Instant::now(),
             command: String::new(),
+            banner: Banner::new("Welcome to PRMGR", BannerType::Info),
             mode: InputMode::Normal,
         }
     }
@@ -155,6 +158,9 @@ impl App {
                 self.table_state.select(Some(0));
             }
         }
+    }
+    pub fn new_banner(&mut self, message: String, kind: BannerType) {
+        self.banner = Banner::new(&message, kind);
     }
     fn draw(&mut self, frame: &mut Frame) {
         ui::draw(frame, self)

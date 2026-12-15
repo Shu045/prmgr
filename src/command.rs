@@ -7,6 +7,7 @@ pub enum InputMode {
 #[derive(Debug, PartialEq, Eq)]
 pub enum Command {
     Search,
+    Exit,
     Kill,
     RefreshTime,
     Unknown,
@@ -18,7 +19,7 @@ impl Command {
             "search" => Command::Search,
             "kill" => Command::Kill,
             "refresh" => Command::RefreshTime,
-
+            "exit" | "q" | "close" => Command::Exit,
             _ => Command::Unknown,
         }
     }
