@@ -6,7 +6,7 @@ set -Eeuo pipefail
 # Configuration
 REPO="Shu045/prmgr"
 APP="prmgr"
-INSTALL_DIR="/usr/local/bin"
+INSTALL_DIR="${HOME}/.local/bin"
 
 # Logging
 info() {
@@ -27,9 +27,8 @@ done
 # Check operating system
 OS="$(uname -s)"
 
-if [ "$OS" != "Linux" ]; then
+[ "$OS" = "Linux" ] ||
     error "This installer supports Linux only."
-fi
 
 # Detect architecture
 ARCH="$(uname -m)"
@@ -49,7 +48,7 @@ esac
 # Check for MUSL
 if command -v ldd >/dev/null 2>&1; then
     if ldd --version 2>&1 | grep -qi musl; then
-        error "Your system uses MUSL. PRMGR currently provides GNU Linux binaries."
+        error "MUSL is not supported. PRMGR currently provides GNU binaries."
     fi
 fi
 
@@ -64,7 +63,6 @@ trap 'rm -rf "$TMP_DIR"' EXIT
 info "Checking latest GitHub release..."
 
 API="https://api.github.com/repos/$REPO/releases/latest"
-
 TAG=""
 
 # Try GitHub API first
@@ -78,7 +76,7 @@ if RELEASE="$(curl -fsSL \
         head -n 1)"
 fi
 
-# Fallback: resolve GitHub's latest release redirect
+# Fallback: GitHub latest release redirect
 if [ -z "$TAG" ]; then
     info "API lookup failed. Trying release redirect..."
 
@@ -102,7 +100,7 @@ if [ -z "$TAG" ]; then
 fi
 
 [ -n "$TAG" ] ||
-    error "No published GitHub release found. Check https://github.com/$REPO/releases"
+    error "No published release found: https://github.com/$REPO/releases"
 
 info "Latest version: $TAG"
 
@@ -147,26 +145,34 @@ tar -xzf "$ARCHIVE"
 # Install binary
 info "Installing PRMGR..."
 
-if [ "$(id -u)" -eq 0 ]; then
-    mkdir -p "$INSTALL_DIR"
-    install -m 755 "$APP" "$INSTALL_DIR/$APP"
-
-elif [ -w "$INSTALL_DIR" ]; then
-    mkdir -p "$INSTALL_DIR"
-    install -m 755 "$APP" "$INSTALL_DIR/$APP"
-
-else
-    command -v sudo >/dev/null 2>&1 ||
-        error "sudo is required to install into $INSTALL_DIR."
-
-    sudo mkdir -p "$INSTALL_DIR"
-    sudo install -m 755 "$APP" "$INSTALL_DIR/$APP"
-fi
+mkdir -p "$INSTALL_DIR"
+install -m 755 "$APP" "$INSTALL_DIR/$APP"
 
 # Verify installation
 [ -x "$INSTALL_DIR/$APP" ] ||
     error "Installation verification failed."
 
+# Check PATH
+case ":$PATH:" in
+    *":$INSTALL_DIR:"*)
+        ;;
+    *)
+        echo
+        info "$INSTALL_DIR is not in your PATH."
+
+        case "${SHELL##*/}" in
+            fish)
+                echo 'Run: fish_add_path ~/.local/bin'
+                ;;
+            *)
+                echo 'Add this to your shell configuration:'
+                echo 'export PATH="$HOME/.local/bin:$PATH"'
+                ;;
+        esac
+        ;;
+esac
+
+# Success
 echo
 info "PRMGR installed successfully!"
 info "Version: $TAG"
